@@ -31,7 +31,7 @@ dependencies {
     //noinspection GradleDynamicVersion
     implementation("com.facebook.react:react-native:+")
     //noinspection GradleDependency
-    implementation("com.regula.face:api:8.4.5667") {
+    implementation("com.regula.face:api:8.5.5794") {
         isTransitive = true
     }
 }
