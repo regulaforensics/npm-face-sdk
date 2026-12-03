@@ -6,8 +6,8 @@
     "android": "scripts/android.sh"
   },
   "dependencies": {
-    "@regulaforensics/face-sdk": "8.5.1625-nightly",
-    "@regulaforensics/face-core-basic": "8.5.958-nightly",
+    "@regulaforensics/face-sdk": "8.6.1626-nightly",
+    "@regulaforensics/face-core-basic": "8.6.959-nightly",
     "@capacitor/dialog": "^8.0.0",
     "@capacitor/cli": "^8.5.2",
     "@capacitor/core": "^8.5.2",
