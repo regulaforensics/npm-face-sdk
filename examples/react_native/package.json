@@ -7,7 +7,7 @@
     "android": "scripts/android.sh"
   },
   "dependencies": {
-    "@regulaforensics/face-sdk": "8.5.1620",
+    "@regulaforensics/face-sdk": "8.5.1632",
     "@regulaforensics/face-core-basic": "8.5.956",
     "react-native": "0.88.1",
     "react-native-fs": "^2.20.0",
