@@ -21,8 +21,8 @@
     "@awesome-cordova-plugins/camera": "^9.6.0",
     "@awesome-cordova-plugins/dialogs": "^9.6.0",
     "@awesome-cordova-plugins/file": "^9.6.0",
-    "@regulaforensics/face-sdk": "8.6.1626-nightly",
-    "@regulaforensics/face-core-basic": "8.6.959-nightly",
+    "@regulaforensics/face-sdk": "8.6.1633-nightly",
+    "@regulaforensics/face-core-basic": "8.6.960-nightly",
     "cordova": "^13.0.0",
     "cordova-android": "^15.1.0",
     "cordova-ios": "^8.1.1",
@@ -45,7 +45,7 @@
     "glob@^13.0.0": "^14.0.3",
     "minimatch@^10.0.0": "^11.0.4",
     "@ionic/cli": {
-      "tar": "^7.5.22"
+      "tar": "^8.0.2"
     },
     "get-uri": {
       "basic-ftp": "^6.2.5"
@@ -58,7 +58,10 @@
     },
     "@ionic/cli-framework": {
       "rimraf": "^6.1.4"
-    }
+    },
+    "http-proxy-middleware@^4": "^4.2.2",
+    "terser@^5": "^5.51.3",
+    "tar@^7": "^8.0.2"
   },
   "cordova": {
     "plugins": {

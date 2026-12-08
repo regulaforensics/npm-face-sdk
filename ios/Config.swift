@@ -251,40 +251,19 @@ public extension MatchFacesConfiguration {
 // MARK: - Convetring
 
 extension UIColor {
-    // Create from a hex integer; supports #RGB, #ARGB, #RRGGBB, #AARRGGBB semantics
+    // The number of hex digits decides the format: #RGB, #ARGB, #RRGGBB, #AARRGGBB (a lost leading zero is restored).
+    // Kept for compatibility, so 0x00RRGGBB is opaque; only values below #RGB (e.g. 0, Colors.transparent) are transparent.
     static func decode(_ it: Any?) -> Self? {
         guard let it = it as? Int else { return nil }
-        var hex = String(UInt32(truncatingIfNeeded: it), radix: 16, uppercase: true)
-        // If length is 5 or 7, pad a leading 0 to restore a lost leading nibble
-        if hex.count == 5 || hex.count == 7 { hex = "0" + hex }
-        
-        let a, r, g, b: CGFloat
-        switch hex.count {
-        case 3: // RGB
-            a = 1.0
-            r = Self.component(from: hex, start: 0, length: 1)
-            g = Self.component(from: hex, start: 1, length: 1)
-            b = Self.component(from: hex, start: 2, length: 1)
-        case 4: // ARGB
-            a = Self.component(from: hex, start: 0, length: 1)
-            r = Self.component(from: hex, start: 1, length: 1)
-            g = Self.component(from: hex, start: 2, length: 1)
-            b = Self.component(from: hex, start: 3, length: 1)
-        case 6: // RRGGBB
-            a = 1.0
-            r = Self.component(from: hex, start: 0, length: 2)
-            g = Self.component(from: hex, start: 2, length: 2)
-            b = Self.component(from: hex, start: 4, length: 2)
-        case 8: // AARRGGBB
-            a = Self.component(from: hex, start: 0, length: 2)
-            r = Self.component(from: hex, start: 2, length: 2)
-            g = Self.component(from: hex, start: 4, length: 2)
-            b = Self.component(from: hex, start: 6, length: 2)
-        default:
-            assertionFailure("Invalid color value: #\(hex). Expected #RGB, #ARGB, #RRGGBB, or #AARRGGBB")
-            return nil
+        let value = UInt32(truncatingIfNeeded: it)
+        guard value >= 0x100 else { return Self(white: 0, alpha: 0) }
+        let bits = value <= 0xFFFF ? 4 : 8
+        let mask: UInt32 = bits == 4 ? 0xF : 0xFF
+        func component(_ index: Int) -> CGFloat {
+            return CGFloat((value >> (index * bits)) & mask) / CGFloat(mask)
         }
-        return Self(red: r, green: g, blue: b, alpha: a)
+        let alpha = value < (1 << (bits * 3)) ? 1 : component(3)
+        return Self(red: component(2), green: component(1), blue: component(0), alpha: alpha)
     }
     
     // AARRGGBB integer representation as Int
@@ -302,15 +281,6 @@ extension UIColor {
         let bb = UInt32(lroundf(Float(b * 255)))
         let composed: UInt32 = (aa << 24) | (rr << 16) | (gg << 8) | bb
         return Int(truncatingIfNeeded: composed)
-    }
-    
-    private static func component(from hex: String, start: Int, length: Int) -> CGFloat {
-        let startIdx = hex.index(hex.startIndex, offsetBy: start)
-        let endIdx = hex.index(startIdx, offsetBy: length)
-        let substr = String(hex[startIdx..<endIdx])
-        let full = (length == 2) ? substr : substr + substr
-        let value = UInt32(full, radix: 16) ?? 0
-        return CGFloat(value) / 255.0
     }
 }
 

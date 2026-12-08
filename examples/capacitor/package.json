@@ -6,8 +6,8 @@
     "android": "scripts/android.sh"
   },
   "dependencies": {
-    "@regulaforensics/face-sdk": "8.6.1626-nightly",
-    "@regulaforensics/face-core-basic": "8.6.959-nightly",
+    "@regulaforensics/face-sdk": "8.6.1633-nightly",
+    "@regulaforensics/face-core-basic": "8.6.960-nightly",
     "@capacitor/dialog": "^8.0.0",
     "@capacitor/cli": "^8.5.2",
     "@capacitor/core": "^8.5.2",
@@ -25,7 +25,8 @@
       "@expo/config-plugins": {
         "glob": "^14.0.3"
       }
-    }
+    },
+    "tar@^7": "^8.0.2"
   },
   "type": "module"
 }
