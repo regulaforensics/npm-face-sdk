@@ -11,7 +11,7 @@ repositories {
 
 dependencies {
     //noinspection GradleDependency
-    add("implementation", "com.regula.face:api:8.6.5881") {
+    add("implementation", "com.regula.face:api:8.6.5882") {
         isTransitive = true
     }
 }
