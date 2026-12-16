@@ -7,8 +7,8 @@
     "android": "scripts/android.sh"
   },
   "dependencies": {
-    "@regulaforensics/face-sdk": "8.5.1661-nightly",
-    "@regulaforensics/face-core-basic": "8.6.969-nightly",
+    "@regulaforensics/face-sdk": "8.6.1662-nightly",
+    "@regulaforensics/face-core-basic": "8.6.974-nightly",
     "react-native": "0.88.1",
     "react-native-fs": "^2.20.0",
     "react-native-image-picker": "^8.3.0",
