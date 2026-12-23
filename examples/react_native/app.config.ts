@@ -7,6 +7,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   orientation: 'portrait',
   icon: 'images/icon.png',
   ios: {
+    useCocoaPods: false,
     bundleIdentifier: 'com.regula.example.face.react',
     infoPlist: {
       NSCameraUsageDescription: 'To use camera',

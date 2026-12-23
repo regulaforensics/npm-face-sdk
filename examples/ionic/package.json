@@ -21,8 +21,8 @@
     "@awesome-cordova-plugins/camera": "^9.6.0",
     "@awesome-cordova-plugins/dialogs": "^9.6.0",
     "@awesome-cordova-plugins/file": "^9.6.0",
-    "@regulaforensics/face-sdk": "8.6.1687-nightly",
-    "@regulaforensics/face-core-basic": "8.6.990-nightly",
+    "@regulaforensics/face-sdk": "8.6.1693-nightly",
+    "@regulaforensics/face-core-basic": "8.6.992-nightly",
     "cordova": "^13.0.0",
     "cordova-android": "^15.1.0",
     "cordova-ios": "^8.1.1",
@@ -61,7 +61,12 @@
     },
     "http-proxy-middleware@^4": "^4.2.2",
     "terser@^5": "^5.51.3",
-    "tar@^7": "^8.0.2"
+    "tar@^7": "^8.0.2",
+    "css-what@^6": "^8.1.0",
+    "parse5@^7": "^8.1.1",
+    "plist@^3": "^5.0.1",
+    "semver@^7": "^7.8.6",
+    "vite@^8": "^8.3.7"
   },
   "cordova": {
     "plugins": {

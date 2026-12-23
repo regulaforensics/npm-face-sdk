@@ -1,6 +1,6 @@
 {
   "name": "@regulaforensics/face-sdk",
-  "version": "8.6.1687-nightly",
+  "version": "8.6.1693-nightly",
   "description": "This is an npm module for Regula Face SDK. It allows you to easily compaire faces using your phone's camera.",
   "main": "www/react-native/index.js",
   "module": "www/capacitor/index.js",
@@ -12,8 +12,12 @@
       "android"
     ]
   },
-  "dependencies": {
-    "@expo/config-plugins": "^10.0.0"
+  "swiftpmConfig": {
+    "name": "face-sdk"
+  },
+  "scripts": {
+    "capacitor:sync:after": "node spm.js",
+    "capacitor:update:after": "node spm.js"
   },
   "keywords": [
     "react",
@@ -28,12 +32,12 @@
   ],
   "author": "RegulaForensics",
   "license": "commercial",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/regulaforensics/npm-trusted-publisher.git"
-  },
   "homepage": "https://mobile.regulaforensics.com",
   "publishConfig": {
     "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/regulaforensics/npm-trusted-publisher.git"
   }
 }

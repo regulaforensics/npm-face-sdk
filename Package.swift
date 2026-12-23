@@ -2,26 +2,40 @@
 
 import PackageDescription
 
+// React Native builds plugins through symlinks in <app>/ios/build/generated/autolinking/libs.
+let isReactNative = Context.packageDirectory.contains("/autolinking/libs/")
+
 let package = Package(
-    name: "@regulaforensics/face-sdk",
+    name: "face-sdk",
     platforms: [.iOS(.v15)],
-    products: [.library(name: "@regulaforensics/face-sdk", targets: ["@regulaforensics/face-sdk"])],
+    products: [.library(name: "face-sdk", targets: ["face-sdk"])],
     dependencies: [
-        .package(url: "https://github.com/apache/cordova-ios.git", branch: "master"),
-        .package(
-            url: "https://github.com/regulaforensics/FaceSDK-Swift-Package",
-            exact: "8.6.5527-nightly"
-        )
+        .package(url: "https://github.com/regulaforensics/FaceSDK-Swift-Package", exact: "8.6.5541-nightly"),
+        // Cordova and Capacitor rewrite the cordova-ios dependency, keep it on one line.
+        isReactNative
+            ? .package(name: "ReactNative", path: "../../../../xcframeworks")
+            : .package(url: "https://github.com/apache/cordova-ios.git", branch: "master")
     ],
     targets: [
         .target(
-            name: "@regulaforensics/face-sdk",
+            name: "face-sdk",
             dependencies: [
-                .product(name: "Cordova", package: "cordova-ios"),
-                .product(name: "FaceSDK", package: "FaceSDK-Swift-Package")
+                .product(name: "FaceSDK", package: "FaceSDK-Swift-Package"),
+                isReactNative ? "face-sdk-objc" : .product(name: "Cordova", package: "cordova-ios")
             ],
             path: "ios",
-            exclude: ["RNFaceSDK.swift", "RNFaceSDK.m"]
+            exclude: ["RNFaceSDK.m", isReactNative ? "CDVFaceSDK.swift" : "RNFaceSDK.swift"]
         )
     ]
 )
+
+// Swift and Objective-C can't be in one target.
+if isReactNative {
+    package.targets.append(.target(
+        name: "face-sdk-objc",
+        dependencies: [.product(name: "ReactHeaders", package: "ReactNative")],
+        path: "ios",
+        sources: ["RNFaceSDK.m"],
+        publicHeadersPath: "."
+    ))
+}

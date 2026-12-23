@@ -6,27 +6,26 @@
     "android": "scripts/android.sh"
   },
   "dependencies": {
-    "@regulaforensics/face-sdk": "8.6.1687-nightly",
-    "@regulaforensics/face-core-basic": "8.6.990-nightly",
-    "@capacitor/dialog": "^8.0.0",
-    "@capacitor/cli": "^8.5.2",
-    "@capacitor/core": "^8.5.2",
-    "@capacitor/ios": "^8.5.2",
-    "@capacitor/android": "^8.5.2",
-    "@capacitor/camera": "^8.2.4",
-    "vite": "^8.3.0"
+    "@regulaforensics/face-sdk": "8.6.1693-nightly",
+    "@regulaforensics/face-core-basic": "8.6.992-nightly",
+    "@capacitor/dialog": "^9.0.3",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/camera": "^9.0.2",
+    "vite": "^8.4.5"
   },
   "overrides": {
     "xcode": {
       "uuid": "^11.1.1"
     },
-    "source-map-js": "^1.2.2",
     "@regulaforensics/face-sdk": {
       "@expo/config-plugins": {
         "glob": "^14.0.3"
       }
     },
-    "tar@^7": "^8.0.2"
+    "plist@^3": "^5.0.1"
   },
   "type": "module"
 }

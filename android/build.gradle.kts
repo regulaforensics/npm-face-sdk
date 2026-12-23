@@ -15,6 +15,7 @@ extensions.configure<LibraryExtension> {
 
     defaultConfig {
         minSdk = 24
+        consumerProguardFiles("consumer-rules.pro")
     }
 }
 
@@ -31,7 +32,7 @@ dependencies {
     //noinspection GradleDynamicVersion
     implementation("com.facebook.react:react-native:+")
     //noinspection GradleDependency
-    implementation("com.regula.face:api:8.6.5908") {
+    implementation("com.regula.face:api:8.6.5914") {
         isTransitive = true
     }
 }
