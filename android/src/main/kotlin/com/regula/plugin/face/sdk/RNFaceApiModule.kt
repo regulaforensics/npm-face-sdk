@@ -3,15 +3,14 @@ package com.regula.plugin.face.sdk
 import android.app.Activity
 import android.content.Context
 import android.util.Log
-import com.facebook.react.ReactPackage
+import com.facebook.react.BaseReactPackage
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.bridge.ReactContext
-import com.facebook.react.bridge.ReactContextBaseJavaModule
-import com.facebook.react.bridge.ReactMethod
 import com.facebook.react.bridge.ReadableArray
+import com.facebook.react.module.model.ReactModuleInfo
+import com.facebook.react.module.model.ReactModuleInfoProvider
 import com.facebook.react.modules.core.DeviceEventManagerModule
-import com.facebook.react.uimanager.ViewManager
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -39,29 +38,31 @@ fun <T> argsNullable(index: Int): T? {
 }
 
 @Suppress("unused")
-class RNFaceSDKPackage : ReactPackage {
-    override fun createNativeModules(reactContext: ReactApplicationContext) = listOf(RNFaceSDKModule(reactContext))
-    override fun createViewManagers(reactContext: ReactApplicationContext) = emptyList<ViewManager<*, *>>()
+class RNFaceSDKPackage : BaseReactPackage() {
+    override fun getModule(name: String, reactContext: ReactApplicationContext) =
+        if (name == NativeFaceSDKSpec.NAME) RNFaceSDKModule(reactContext) else null
+
+    override fun getReactModuleInfoProvider() = ReactModuleInfoProvider {
+        val name = NativeFaceSDKSpec.NAME
+        mapOf(name to ReactModuleInfo(name, name, false, false, false, true))
+    }
 }
 
 @Suppress("unused", "UNUSED_PARAMETER")
-class RNFaceSDKModule(reactContext: ReactApplicationContext) : ReactContextBaseJavaModule(reactContext) {
+class RNFaceSDKModule(reactContext: ReactApplicationContext) : NativeFaceSDKSpec(reactContext) {
     init {
         binding = reactContext
     }
 
-    @ReactMethod
-    fun addListener(eventName: String) {
+    override fun addListener(eventName: String) {
         listenerCount += 1
     }
 
-    @ReactMethod
-    fun removeListeners(count: Int) {
-        listenerCount -= count
+    override fun removeListeners(count: Double) {
+        listenerCount -= count.toInt()
     }
 
-    @ReactMethod
-    fun exec(method: String, arguments: ReadableArray, promise: Promise) {
+    override fun exec(method: String, arguments: ReadableArray, promise: Promise) {
         args = JSONArray(arguments.toArrayList())
         try {
             methodCall(method) { data -> promise.resolve(data.toSendable()) }
@@ -70,6 +71,4 @@ class RNFaceSDKModule(reactContext: ReactApplicationContext) : ReactContextBaseJ
             promise.reject(Throwable("Unexpected error, check logs for details"))
         }
     }
-
-    override fun getName() = "RNFaceSDK"
 }

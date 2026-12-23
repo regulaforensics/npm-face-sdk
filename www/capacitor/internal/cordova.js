@@ -1,9 +1,7 @@
 var _exec = (completion, params, errorCallback = null) => cordova.exec(completion, errorCallback, "FaceSDK", "exec", params)
 
-export const NativeModules = {
-    RNFaceSDK: {
-        exec: async (name, params) => new Promise((resolve, reject) => _exec(resolve, [name, ...params], error => reject(new Error(error))))
-    }
+export const RNFaceSDK = {
+    exec: async (name, params) => new Promise((resolve, reject) => _exec(resolve, [name, ...params], error => reject(new Error(error))))
 }
 
 export class NativeEventEmitter {

@@ -2931,15 +2931,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   serializeInterface: () => (/* binding */ serializeInterface)
 /* harmony export */ });
 /* harmony import */ var _liveness_liveness_notification__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../liveness/liveness_notification */ "./src/liveness/liveness_notification.js");
-/* harmony import */ var _cordova__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./cordova */ "./src/internal/cordova.js");
+/* harmony import */ var _cordova__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ././cordova */ "./src/internal/cordova.js");
 
 
 
-const { RNFaceSDK } = _cordova__WEBPACK_IMPORTED_MODULE_1__.NativeModules
-var eventManager = new _cordova__WEBPACK_IMPORTED_MODULE_1__.NativeEventEmitter(RNFaceSDK)
+var eventManager = new _cordova__WEBPACK_IMPORTED_MODULE_1__.NativeEventEmitter(_cordova__WEBPACK_IMPORTED_MODULE_1__.RNFaceSDK)
 
 async function exec(name, options) {
-    return RNFaceSDK.exec(name, options)
+    return _cordova__WEBPACK_IMPORTED_MODULE_1__.RNFaceSDK.exec(name, options)
 }
 
 function serializeInterface(value, ctor) {
@@ -3011,14 +3010,12 @@ function dateToString(date) {
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   NativeEventEmitter: () => (/* binding */ NativeEventEmitter),
-/* harmony export */   NativeModules: () => (/* binding */ NativeModules)
+/* harmony export */   RNFaceSDK: () => (/* binding */ RNFaceSDK)
 /* harmony export */ });
 var _exec = (completion, params, errorCallback = null) => cordova.exec(completion, errorCallback, "FaceSDK", "exec", params)
 
-const NativeModules = {
-    RNFaceSDK: {
-        exec: async (name, params) => new Promise((resolve, reject) => _exec(resolve, [name, ...params], error => reject(new Error(error))))
-    }
+const RNFaceSDK = {
+    exec: async (name, params) => new Promise((resolve, reject) => _exec(resolve, [name, ...params], error => reject(new Error(error))))
 }
 
 class NativeEventEmitter {

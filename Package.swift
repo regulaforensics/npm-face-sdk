@@ -10,7 +10,7 @@ let package = Package(
     platforms: [.iOS(.v15)],
     products: [.library(name: "face-sdk", targets: ["face-sdk"])],
     dependencies: [
-        .package(url: "https://github.com/regulaforensics/FaceSDK-Swift-Package", exact: "8.6.5541-nightly"),
+        .package(url: "https://github.com/regulaforensics/FaceSDK-Swift-Package", exact: "8.6.5545-nightly"),
         // Cordova and Capacitor rewrite the cordova-ios dependency, keep it on one line.
         isReactNative
             ? .package(name: "ReactNative", path: "../../../../xcframeworks")
@@ -24,18 +24,26 @@ let package = Package(
                 isReactNative ? "face-sdk-objc" : .product(name: "Cordova", package: "cordova-ios")
             ],
             path: "ios",
-            exclude: ["RNFaceSDK.m", isReactNative ? "CDVFaceSDK.swift" : "RNFaceSDK.swift"]
+            exclude: ["RNFaceSDK.mm", isReactNative ? "CDVFaceSDK.swift" : "RNFaceSDK.swift"]
         )
     ]
 )
 
 // Swift and Objective-C can't be in one target.
 if isReactNative {
+    package.dependencies.append(.package(name: "React-GeneratedCode", path: "../../../ios"))
+    package.cxxLanguageStandard = .cxx20
     package.targets.append(.target(
         name: "face-sdk-objc",
-        dependencies: [.product(name: "ReactHeaders", package: "ReactNative")],
+        dependencies: [
+            .product(name: "ReactHeaders", package: "ReactNative"),
+            .product(name: "ReactNativeHeaders", package: "ReactNative"),
+            .product(name: "ReactNativeDependenciesHeaders", package: "ReactNative"),
+            .product(name: "ReactAppHeaders", package: "React-GeneratedCode")
+        ],
         path: "ios",
-        sources: ["RNFaceSDK.m"],
-        publicHeadersPath: "."
+        sources: ["RNFaceSDK.mm"],
+        publicHeadersPath: ".",
+        cxxSettings: [.define("RCT_NEW_ARCH_ENABLED")]
     ))
 }

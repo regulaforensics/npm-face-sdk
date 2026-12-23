@@ -11,7 +11,8 @@ func setCustomization(_ it: [String: [String: Any]]) {
         for (k, v) in value {
             switch key {
             case("colors"): dict[Int(k)!] = UIColor.decode(v)
-            case("fonts"): dict[CustomizationFont.fromDartKey(k) as Any] = UIFont.decode(v)
+            case("fonts"): let key = CustomizationFont.fromDartKey(k) as Any
+                dict[key] = UIFont.decode(v, current: dict[key] as? UIFont)
             case("images"): dict[k] = UIImage.decode(v)
             default: break
             }
@@ -285,10 +286,10 @@ extension UIColor {
 }
 
 extension UIFont {
-    static func decode(_ it: Any?) -> Self? {
-        guard let it = it as? [String: Any] else { return nil }
-        return Self(name: it["name"] as! String,
-                    size: it["size"] as! CGFloat)
+    // Without a size the current one stays, as on Android: UIFont draws nothing at size 0.
+    static func decode(_ it: Any?, current: UIFont?) -> Self? {
+        guard let it = it as? [String: Any], let name = it["name"] as? String else { return nil }
+        return Self(name: name, size: it["size"] as? CGFloat ?? current?.pointSize ?? UIFont.systemFontSize)
     }
 }
 

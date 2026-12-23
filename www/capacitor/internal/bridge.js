@@ -1,7 +1,6 @@
 import { LivenessNotification } from '../liveness/liveness_notification'
 
-import { NativeModules, NativeEventEmitter } from './cordova'
-const { RNFaceSDK } = NativeModules
+import { RNFaceSDK, NativeEventEmitter } from '././cordova'
 var eventManager = new NativeEventEmitter(RNFaceSDK)
 
 export async function exec(name, options) {

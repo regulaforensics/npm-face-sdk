@@ -43,7 +43,7 @@ extension NSObject {
         return perform(NSSelectorFromString("alloc")).takeUnretainedValue() as! NSObject
     }
     static func emptyInit<T>() -> T {
-        return allocate().perform("init".selector()).takeUnretainedValue() as! T
+        return perform(NSSelectorFromString("new")).takeRetainedValue() as! T
     }
 }
 
@@ -60,13 +60,17 @@ func privateInit<T, Fn>(
     _ call: (Fn) -> Unmanaged<AnyObject>?
 ) -> T {
     let f = unsafeBitCast(allocated.method(for: selector), to: function)
-    return call(f)!.takeUnretainedValue() as! T
+    // init consumes the +1 from alloc and returns an owned result.
+    return call(f)!.takeRetainedValue() as! T
 }
 
 extension Data {
     static func decode(_ it: Any?) -> Self? {
         guard var it = it as? String else { return nil }
-        if it.hasPrefix("data") { it = String(it[it.index(after: it.firstIndex(of: ",")!)...]) }
+        if it.hasPrefix("data:") {
+            guard let comma = it.firstIndex(of: ",") else { return nil }
+            it = String(it[it.index(after: comma)...])
+        }
         return Self(base64Encoded: it)
     }
     
@@ -77,8 +81,8 @@ extension Data {
 
 extension UIImage {
     static func decode(_ it: Any?) -> Self? {
-        guard let it = it as? String else { return nil }
-        return Self(data: Data.decode(it)!)
+        guard let data = Data.decode(it) else { return nil }
+        return Self(data: data)
     }
     
     func encode() -> String {

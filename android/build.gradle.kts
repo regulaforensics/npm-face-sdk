@@ -2,6 +2,7 @@ import com.android.build.api.dsl.LibraryExtension
 
 plugins {
     id("com.android.library")
+    id("com.facebook.react")
 }
 
 // AGP 9+ may already provide built-in Kotlin.
@@ -32,7 +33,7 @@ dependencies {
     //noinspection GradleDynamicVersion
     implementation("com.facebook.react:react-native:+")
     //noinspection GradleDependency
-    implementation("com.regula.face:api:8.6.5914") {
+    implementation("com.regula.face:api:8.5.5920") {
         isTransitive = true
     }
 }
