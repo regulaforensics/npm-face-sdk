@@ -10,7 +10,7 @@ let package = Package(
     platforms: [.iOS(.v15)],
     products: [.library(name: "face-sdk", targets: ["face-sdk"])],
     dependencies: [
-        .package(url: "https://github.com/regulaforensics/FaceSDK-Swift-Package", exact: "8.6.5553-nightly"),
+        .package(url: "https://github.com/regulaforensics/FaceSDK-Swift-Package", exact: "8.6.5559-nightly"),
         // Cordova and Capacitor rewrite the cordova-ios dependency, keep it on one line.
         isReactNative
             ? .package(name: "ReactNative", path: "../../../../xcframeworks")
